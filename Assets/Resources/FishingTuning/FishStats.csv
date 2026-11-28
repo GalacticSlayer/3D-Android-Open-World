@@ -68,3 +68,5 @@ speciesId,speciesName,minWeightKg,maxWeightKg,minHealth,maxHealth,minCostCoins,m
 65,Synthetic Coral Grouper,0.4,10,345,1700,330,1900,3.8
 66,Synthetic Panther Grouper,0.3,10,330,1600,300,1800,3.8
 67,Synthetic Great Barracuda,3.2,48,1800,12000,1080,10800,3.85
+68,Synthetic Striped Bass,0.9,56.25,700,12000,440,10000,3.262
+69,Neon Circuit Striped Bass,0.9,56.25,700,12000,440,10000,3.262
