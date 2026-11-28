@@ -123,6 +123,8 @@ public static class FishVisualFactory
             case FishCatalog.SyntheticCoralGrouperId:return "Fishing/SyntheticCoralGrouper";
             case FishCatalog.SyntheticPantherGrouperId:return "Fishing/SyntheticPantherGrouper";
             case FishCatalog.SyntheticGreatBarracudaId:return "Fishing/SyntheticGreatBarracuda";
+            case FishCatalog.SyntheticStripedBassId:return "Fishing/SyntheticStripedBass";
+            case FishCatalog.NeonCircuitStripedBassId:return "Fishing/NeonCircuitStripedBass";
             case FishCatalog.CoralGrouperId:return "Fishing/CoralGrouper";
             case FishCatalog.BlueTangId:return "Fishing/BlueTang";
             case FishCatalog.DussumieriTangId:return "Fishing/DussumieriTang";

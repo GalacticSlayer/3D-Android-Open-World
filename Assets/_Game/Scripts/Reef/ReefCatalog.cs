@@ -116,6 +116,9 @@ public static class ReefCatalog
                 exclusive[FishCatalog.ChronoReefSharkId]=25f;
                 exclusive[FishCatalog.CrimsonCybrosMakoSharkId]=25f;
             }
+            else if(bait==ShopCatalog.StarterLure &&
+                ShopCatalog.ActiveLureVariant==ShopCatalog.HeavyJigLureVariant)
+                exclusive[FishCatalog.SyntheticStripedBassId]=100f;
             else exclusive[FishCatalog.SyntheticPantherGrouperId]=100f;
             return exclusive;
         }

@@ -21,7 +21,7 @@ public static class FishIndexCatalog
         new[] { FishCatalog.SyntheticPantherGrouperId, FishCatalog.SyntheticTitanTriggerfishId,
             FishCatalog.SyntheticGreatBarracudaId, FishCatalog.SyntheticCoralGrouperId,
             FishCatalog.SyntheticMangroveSnapperId, FishCatalog.ChronoReefSharkId,
-            FishCatalog.CrimsonCybrosMakoSharkId }
+            FishCatalog.CrimsonCybrosMakoSharkId, FishCatalog.SyntheticStripedBassId }
     };
 
     private static readonly int[][] VariantFamilies = {
@@ -32,6 +32,7 @@ public static class FishIndexCatalog
         new[] { FishCatalog.SyntheticGreatBarracudaId, FishCatalog.EmberCoreBarracudaId },
         new[] { FishCatalog.SyntheticCoralGrouperId, FishCatalog.MagmaVoltCoralGrouperId, FishCatalog.CyberneticCoralGrouperId },
         new[] { FishCatalog.SyntheticMangroveSnapperId, FishCatalog.AureliaMangroveSnapperId },
+        new[] { FishCatalog.SyntheticStripedBassId, FishCatalog.NeonCircuitStripedBassId },
         new[] { FishCatalog.EmperorAngelfishId, FishCatalog.JuvenileEmperorAngelfishId }
     };
 

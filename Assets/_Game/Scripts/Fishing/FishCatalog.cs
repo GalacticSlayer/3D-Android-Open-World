@@ -92,6 +92,8 @@ public static class FishCatalog
     public const int SyntheticCoralGrouperId=65;
     public const int SyntheticPantherGrouperId=66;
     public const int SyntheticGreatBarracudaId=67;
+    public const int SyntheticStripedBassId=68;
+    public const int NeonCircuitStripedBassId=69;
     public const float OceanixSyntheticVariantChance=.10f;
 
     // Stable saved IDs: existing cybernetic fish become variants of the
@@ -105,11 +107,12 @@ public static class FishCatalog
             case 58:return SyntheticCoralGrouperId;
             case 55:return SyntheticPantherGrouperId;
             case 57:return SyntheticGreatBarracudaId;
+            case NeonCircuitStripedBassId:return SyntheticStripedBassId;
             default:return -1;
         }
     }
     public static bool IsOceanixSyntheticNormal(int id)
-        => id>=SyntheticMangroveSnapperId && id<=SyntheticGreatBarracudaId;
+        => id>=SyntheticMangroveSnapperId && id<=SyntheticStripedBassId;
 
     public static int RollOceanixSyntheticVariant(int speciesId,int biome,float random01)
     {
@@ -122,6 +125,7 @@ public static class FishCatalog
             case SyntheticCoralGrouperId:return 58;
             case SyntheticPantherGrouperId:return 55;
             case SyntheticGreatBarracudaId:return 57;
+            case SyntheticStripedBassId:return NeonCircuitStripedBassId;
             default:return speciesId;
         }
     }
@@ -215,11 +219,13 @@ public static class FishCatalog
         new FishSpeciesDefinition("Synthetic Titan Triggerfish",new Color(.08f,.58f,.32f),new Color(.95f,.72f,.18f),.1f,12f,.84f,0f,170),
         new FishSpeciesDefinition("Synthetic Coral Grouper",new Color(.35f,.28f,.62f),new Color(.98f,.15f,.24f),.4f,10f,1.26f,0f,330),
         new FishSpeciesDefinition("Synthetic Panther Grouper",new Color(.48f,.18f,.82f),new Color(.2f,.75f,1f),.3f,10f,1.05f,0f,300),
-        new FishSpeciesDefinition("Synthetic Great Barracuda",new Color(.25f,.17f,.28f),new Color(1f,.18f,.30f),3.2f,48f,1.8f,0f,1080)
+        new FishSpeciesDefinition("Synthetic Great Barracuda",new Color(.25f,.17f,.28f),new Color(1f,.18f,.30f),3.2f,48f,1.8f,0f,1080),
+        new FishSpeciesDefinition("Synthetic Striped Bass",new Color(.34f,.40f,.39f),new Color(.76f,.78f,.69f),0.9f,56.25f,1.3f,13f,440),
+        new FishSpeciesDefinition("Neon Circuit Striped Bass",new Color(.34f,.40f,.39f),new Color(.76f,.78f,.69f),0.9f,56.25f,1.3f,13f,440)
     };
 
     public static int Count=>Species.Length;
-    public static readonly int[] ActiveIds={0,1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,SpanishMackerelId,GoldenPompanoId,StripedMarlinId,QueenslandGrouperId,PotatoGrouperId,UltravioletPantherGrouperId,ChloroCellTitanTriggerfishId,EmberCoreBarracudaId,MagmaVoltCoralGrouperId,CyberneticCoralGrouperId,AureliaMangroveSnapperId,ChronoReefSharkId,CrimsonCybrosMakoSharkId,SyntheticMangroveSnapperId,SyntheticTitanTriggerfishId,SyntheticCoralGrouperId,SyntheticPantherGrouperId,SyntheticGreatBarracudaId};
+    public static readonly int[] ActiveIds={0,1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,SpanishMackerelId,GoldenPompanoId,StripedMarlinId,QueenslandGrouperId,PotatoGrouperId,UltravioletPantherGrouperId,ChloroCellTitanTriggerfishId,EmberCoreBarracudaId,MagmaVoltCoralGrouperId,CyberneticCoralGrouperId,AureliaMangroveSnapperId,ChronoReefSharkId,CrimsonCybrosMakoSharkId,SyntheticMangroveSnapperId,SyntheticTitanTriggerfishId,SyntheticCoralGrouperId,SyntheticPantherGrouperId,SyntheticGreatBarracudaId,SyntheticStripedBassId,NeonCircuitStripedBassId};
     public static int CanonicalId(int id)=>id==4?YellowfinTunaId:id;
 
     // Tournament identity is deliberately separate from save/render identity.
@@ -230,6 +236,7 @@ public static class FishCatalog
             case BattleScarredMakoSharkId:return MakoSharkId;
             case BlueMahiMahiId:return MahiMahiId;
             case CyberneticCoralGrouperId:return SyntheticCoralGrouperId;
+            case NeonCircuitStripedBassId:return SyntheticStripedBassId;
             case 60:return SyntheticMangroveSnapperId;
             case 56:return SyntheticTitanTriggerfishId;
             case 58:return SyntheticCoralGrouperId;
