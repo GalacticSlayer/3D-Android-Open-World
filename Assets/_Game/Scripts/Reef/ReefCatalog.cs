@@ -118,7 +118,11 @@ public static class ReefCatalog
             }
             else if(bait==ShopCatalog.StarterLure &&
                 ShopCatalog.ActiveLureVariant==ShopCatalog.HeavyJigLureVariant)
-                exclusive[FishCatalog.SyntheticStripedBassId]=100f;
+            {
+                // Two independently catchable families share the Heavy Jig.
+                exclusive[FishCatalog.SyntheticPantherGrouperId]=50f;
+                exclusive[FishCatalog.SyntheticStripedBassId]=50f;
+            }
             else exclusive[FishCatalog.SyntheticPantherGrouperId]=100f;
             return exclusive;
         }

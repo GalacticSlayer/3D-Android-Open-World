@@ -6,10 +6,10 @@ const csv=n=>readFileSync('Assets/Resources/FishingTuning/'+n+'.csv','utf8')
 const [, ...stats]=csv('FishStats'),[,...weights]=csv('BiomeFishWeights'),
       [header,...odds]=csv('BiomeBaitSpeciesChance'),[,...biomeStats]=csv('BiomeFishStats');
 const fish=new Map(stats.map(x=>[+x[0],x]));
-assert.equal(stats.length,67-1); // Active IDs 0..67, excluding retired ID4 and boss ID43.
+assert.equal(stats.length,69-1); // Active species IDs through 69, excluding retired 4.
 assert.equal(weights.length,7*stats.length);
 assert.equal(odds.length,63);
-for(const [id,base] of [[55,35],[56,32],[57,23],[58,36],[59,36],[60,21],[61,15],[62,19],[63,60],[64,56],[65,58],[66,55],[67,57]]){
+for(const [id,base] of [[55,35],[56,32],[57,23],[58,36],[59,36],[60,21],[61,15],[62,19],[63,60],[64,56],[65,58],[66,55],[67,57],[68,11],[69,11]]){
  const a=fish.get(id),b=fish.get(base);assert(a&&b);
  assert.deepEqual(a.slice(2,4),b.slice(2,4));
  assert.equal(a[8],b[8]);
@@ -28,7 +28,7 @@ for(const row of odds){
  assert.equal(row.slice(2).reduce((s,n)=>s+(+n),0),100);
  const chance=id=>+row[header.findIndex(h=>h.startsWith(id+'_'))];
  if(row[0]!=='oceanix-datacenter'){
-  for(const id of [55,56,57,58,59,60,61,62,63,64,65,66,67])assert.equal(chance(id),0);
+  for(const id of [55,56,57,58,59,60,61,62,63,64,65,66,67,68,69])assert.equal(chance(id),0);
  }else{
   assert.equal(chance(59),0); // Variant is selected after its family bite.
   if(row[1]==='worms'||row[1]==='worms-legacy')assert.equal(chance(58),100);
@@ -37,11 +37,18 @@ for(const row of odds){
    for(const id of [63,66,61,62])assert.equal(chance(id),25);
    for(const id of [55,56,57,58,59,60,64,65,67])assert.equal(chance(id),0);
   }
-  if(row[1].startsWith('lure:'))assert.equal(chance(66),100);
+  if(row[1]==='lure:0'){
+   assert.equal(chance(66),50);
+   assert.equal(chance(68),50);
+  } else if(row[1].startsWith('lure:'))assert.equal(chance(66),100);
+  if(row[1]!=='lure:0'){
+   assert.equal(chance(68),0);
+   assert.equal(chance(69),0);
+  }
   if(row[1]!=='squid')for(const id of [60,61,62])assert.equal(chance(id),0);
  }
 }
-for(const id of [55,56,57,58,59,60,61,62,63,64,65,66,67])assert(biomeStats.some(x=>x[0]==='oceanix-datacenter'&&+x[1]===id));
+for(const id of [55,56,57,58,59,60,61,62,63,64,65,66,67,68,69])assert(biomeStats.some(x=>x[0]==='oceanix-datacenter'&&+x[1]===id));
 assert.equal(tournamentSpeciesId(59),65);
 assert(tournamentIslands.find(x=>x.id===6).fish.some(x=>x.id===59));
 console.log('Oceanix species and variant tuning: PASS');
@@ -135,7 +142,14 @@ for(const row of odds){
  if(row[0]==='oceanix-datacenter'){
   if(row[1]==='shrimp')assert.deepEqual([64,65,66,67].map(chance),[25,25,25,25]);
   if(row[1]==='squid')assert.deepEqual([63,66,61,62].map(chance),[25,25,25,25]);
-  if(row[1].startsWith('lure:'))assert.equal(chance(66),100);
+  if(row[1]==='lure:0'){
+   assert.equal(chance(66),50);
+   assert.equal(chance(68),50);
+  } else if(row[1].startsWith('lure:'))assert.equal(chance(66),100);
+  if(row[1]!=='lure:0'){
+   assert.equal(chance(68),0);
+   assert.equal(chance(69),0);
+  }
  }
  for(const id of [55,56,57,60])assert.equal(chance(id),0);
 }
@@ -143,3 +157,30 @@ assert(syntheticInstaller.includes('CopyIfMissing(download+".fbx"'));
 assert(syntheticInstaller.includes('CopyIfMissing(download+" Texture.png"'));
 assert(syntheticInstaller.includes('swimTakeContains:"ArmatureAction"'));
 console.log('Oceanix Synthetic variants, odds, import and save compatibility: PASS');
+
+// Oceanix Synthetic and Neon Circuit Striped Bass family regression.
+const stripedImporter=readFileSync('Assets/_Game/Editor/OceanixStripedBassInstaller.cs','utf8');
+const catalogStriped=readFileSync('Assets/_Game/Scripts/Fishing/FishCatalog.cs','utf8');
+const indexStriped=readFileSync('Assets/_Game/Scripts/ShopWorld/FishIndexCatalog.cs','utf8');
+const sizeStriped=readFileSync('Assets/_Game/Scripts/Fishing/FishSizeTable.cs','utf8');
+assert.deepEqual(fish.get(68).slice(2),fish.get(11).slice(2));
+assert.deepEqual(fish.get(69).slice(2),fish.get(11).slice(2));
+assert(sizeStriped.includes('ID 68 Synthetic Striped Bass'));
+assert(sizeStriped.includes('ID 69 Neon Circuit Striped Bass'));
+assert(indexStriped.includes('FishCatalog.SyntheticStripedBassId, FishCatalog.NeonCircuitStripedBassId'));
+assert(catalogStriped.includes('case SyntheticStripedBassId:return NeonCircuitStripedBassId'));
+assert(catalogStriped.includes('case NeonCircuitStripedBassId:return SyntheticStripedBassId'));
+assert.equal(tournamentSpeciesId(69),68);
+assert(tournamentIslands.find(x=>x.id===6).fish.some(x=>x.id===68));
+assert(tournamentIslands.find(x=>x.id===6).fish.some(x=>x.id===69));
+const heavyOdds=odds.find(x=>x[0]==='oceanix-datacenter'&&x[1]==='lure:0');
+const heavyChance=id=>+heavyOdds[header.findIndex(x=>x.startsWith(id+'_'))];
+assert.equal(heavyChance(68),50);assert.equal(heavyChance(66),50);
+assert.equal(heavyChance(69),0);
+assert(stripedImporter.includes('Synthetic Striped Bass.blend'));
+assert(stripedImporter.includes('Synthetic Striped Bass.png'));
+assert(stripedImporter.includes('Neon Circuit Striped Bass(1).fbx'));
+assert(stripedImporter.includes('Neon Circuit Stripped Bass Texture.png'));
+assert(stripedImporter.includes('Import Oceanix Striped Bass From Downloads'));
+assert(fishImporter.includes('modelFileExtension=".fbx"'));
+console.log('Heavy Jig Striped Bass family, Neon variant, source art import: PASS');
