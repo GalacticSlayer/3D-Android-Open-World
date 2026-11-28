@@ -94,6 +94,7 @@ public static class FishCatalog
     public const int SyntheticGreatBarracudaId=67;
     public const int SyntheticStripedBassId=68;
     public const int NeonCircuitStripedBassId=69;
+    public const int PrismaticRoughtailStingrayId=70;
     public const float OceanixSyntheticVariantChance=.10f;
 
     // Stable saved IDs: existing cybernetic fish become variants of the
@@ -221,11 +222,12 @@ public static class FishCatalog
         new FishSpeciesDefinition("Synthetic Panther Grouper",new Color(.48f,.18f,.82f),new Color(.2f,.75f,1f),.3f,10f,1.05f,0f,300),
         new FishSpeciesDefinition("Synthetic Great Barracuda",new Color(.25f,.17f,.28f),new Color(1f,.18f,.30f),3.2f,48f,1.8f,0f,1080),
         new FishSpeciesDefinition("Synthetic Striped Bass",new Color(.34f,.40f,.39f),new Color(.76f,.78f,.69f),0.9f,56.25f,1.3f,13f,440),
-        new FishSpeciesDefinition("Neon Circuit Striped Bass",new Color(.34f,.40f,.39f),new Color(.76f,.78f,.69f),0.9f,56.25f,1.3f,13f,440)
+        new FishSpeciesDefinition("Neon Circuit Striped Bass",new Color(.34f,.40f,.39f),new Color(.76f,.78f,.69f),0.9f,56.25f,1.3f,13f,440),
+        new FishSpeciesDefinition("Prismatic Roughtail Stingray",new Color(.16f,.15f,.14f),new Color(.83f,.81f,.76f),3f,360f,3f,26f,3500)
     };
 
     public static int Count=>Species.Length;
-    public static readonly int[] ActiveIds={0,1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,SpanishMackerelId,GoldenPompanoId,StripedMarlinId,QueenslandGrouperId,PotatoGrouperId,UltravioletPantherGrouperId,ChloroCellTitanTriggerfishId,EmberCoreBarracudaId,MagmaVoltCoralGrouperId,CyberneticCoralGrouperId,AureliaMangroveSnapperId,ChronoReefSharkId,CrimsonCybrosMakoSharkId,SyntheticMangroveSnapperId,SyntheticTitanTriggerfishId,SyntheticCoralGrouperId,SyntheticPantherGrouperId,SyntheticGreatBarracudaId,SyntheticStripedBassId,NeonCircuitStripedBassId};
+    public static readonly int[] ActiveIds={0,1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,SpanishMackerelId,GoldenPompanoId,StripedMarlinId,QueenslandGrouperId,PotatoGrouperId,UltravioletPantherGrouperId,ChloroCellTitanTriggerfishId,EmberCoreBarracudaId,MagmaVoltCoralGrouperId,CyberneticCoralGrouperId,AureliaMangroveSnapperId,ChronoReefSharkId,CrimsonCybrosMakoSharkId,SyntheticMangroveSnapperId,SyntheticTitanTriggerfishId,SyntheticCoralGrouperId,SyntheticPantherGrouperId,SyntheticGreatBarracudaId,SyntheticStripedBassId,NeonCircuitStripedBassId,PrismaticRoughtailStingrayId};
     public static int CanonicalId(int id)=>id==4?YellowfinTunaId:id;
 
     // Tournament identity is deliberately separate from save/render identity.

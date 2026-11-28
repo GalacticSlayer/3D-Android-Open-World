@@ -70,3 +70,4 @@ speciesId,speciesName,minWeightKg,maxWeightKg,minHealth,maxHealth,minCostCoins,m
 67,Synthetic Great Barracuda,3.2,48,1800,12000,1080,10800,3.85
 68,Synthetic Striped Bass,0.9,56.25,700,12000,440,10000,3.262
 69,Neon Circuit Striped Bass,0.9,56.25,700,12000,440,10000,3.262
+70,Prismatic Roughtail Stingray,3,360,10000,160000,3500,44000,3.1

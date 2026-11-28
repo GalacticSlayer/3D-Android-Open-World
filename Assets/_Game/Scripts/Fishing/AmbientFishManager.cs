@@ -46,7 +46,8 @@ public class AmbientFishManager : MonoBehaviour
                 :roll<.75f?FishCatalog.SyntheticMangroveSnapperId
                 :roll<.84f?FishCatalog.ChronoReefSharkId
                 :roll<.94f?FishCatalog.CrimsonCybrosMakoSharkId
-                :FishCatalog.SyntheticStripedBassId;
+                :roll<.97f?FishCatalog.SyntheticStripedBassId
+                :FishCatalog.PrismaticRoughtailStingrayId;
             return FishCatalog.RollOceanixSyntheticVariant(synthetic,biome,Random.value);
         }
         if(biome!=WindgroveShoalZone.BiomeId)

@@ -123,6 +123,12 @@ public static class ReefCatalog
                 exclusive[FishCatalog.SyntheticPantherGrouperId]=50f;
                 exclusive[FishCatalog.SyntheticStripedBassId]=50f;
             }
+            else if(bait==ShopCatalog.StarterLure &&
+                ShopCatalog.ActiveLureVariant==ShopCatalog.PopperLureVariant)
+            {
+                exclusive[FishCatalog.SyntheticPantherGrouperId]=50f;
+                exclusive[FishCatalog.PrismaticRoughtailStingrayId]=50f;
+            }
             else exclusive[FishCatalog.SyntheticPantherGrouperId]=100f;
             return exclusive;
         }

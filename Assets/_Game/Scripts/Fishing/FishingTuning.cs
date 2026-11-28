@@ -117,7 +117,7 @@ public static class FishingTuning
             ? stats.YellowSpeedMps
             : Mathf.Lerp(1.85f,2.95f,legacyDifficulty)*1.35f;
         // Smoothly add 0.1 m/s per 20 kg above 85 kg, including catch bonuses.
-        if(species==FishCatalog.RoughtailStingrayId && weightKg>85f)
+        if((species==FishCatalog.RoughtailStingrayId || species==FishCatalog.PrismaticRoughtailStingrayId) && weightKg>85f)
             speed+=(weightKg-85f)*(.1f/20f);
         return speed;
     }
@@ -300,7 +300,7 @@ public static class FishingTuning
         coins=0;
         SpeciesStats stats;
         if(!TryGetSpeciesStats(species,out stats))return false;
-        coins=species==FishCatalog.RoughtailStingrayId
+        coins=(species==FishCatalog.RoughtailStingrayId || species==FishCatalog.PrismaticRoughtailStingrayId)
             ? RoughtailCoins(weightKg)
             : Mathf.Max(1,Mathf.RoundToInt(QuadraticByWeight(
                 weightKg,stats.MinWeightKg,stats.MaxWeightKg,stats.MinCostCoins,stats.MaxCostCoins)));
@@ -360,7 +360,7 @@ public static class FishingTuning
         BiomeSpeciesStats stat;float min,max;
         if(!TryBiomeBalance(species,biomeId,out stat,out min,out max))
             return false;
-        coins=species==FishCatalog.RoughtailStingrayId
+        coins=(species==FishCatalog.RoughtailStingrayId || species==FishCatalog.PrismaticRoughtailStingrayId)
             ? RoughtailCoins(kg)
             : Mathf.Max(1,Mathf.RoundToInt(QuadraticByWeight(
                 kg,min,max,stat.MinCoins,stat.MaxCoins)));

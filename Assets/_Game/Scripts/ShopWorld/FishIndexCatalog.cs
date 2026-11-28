@@ -21,7 +21,8 @@ public static class FishIndexCatalog
         new[] { FishCatalog.SyntheticPantherGrouperId, FishCatalog.SyntheticTitanTriggerfishId,
             FishCatalog.SyntheticGreatBarracudaId, FishCatalog.SyntheticCoralGrouperId,
             FishCatalog.SyntheticMangroveSnapperId, FishCatalog.ChronoReefSharkId,
-            FishCatalog.CrimsonCybrosMakoSharkId, FishCatalog.SyntheticStripedBassId }
+            FishCatalog.CrimsonCybrosMakoSharkId, FishCatalog.SyntheticStripedBassId,
+            FishCatalog.PrismaticRoughtailStingrayId }
     };
 
     private static readonly int[][] VariantFamilies = {

@@ -74,7 +74,8 @@ public static class FishSizeTable
         PantherGrouperCurve(), // ID 66 Synthetic Panther Grouper, same length curve as 55
         GameplayCurve(9f,40), // ID 67 Synthetic Great Barracuda
         new float[] {0.0012638f,0.0104739f,0.0360643f,0.0867113f,0.1713634f,0.2993969f,0.4803911f,0.7241117f,1.0403645f,1.4388422f,1.9291215f,2.5207841f,3.2224173f,4.0426136f,4.9909739f,6.0771070f,7.3114208f,8.7049088f,10.2677553f,12.0100439f,13.9427033f,16.0766441f,18.4227125f,20.9915967f,23.7950314f,26.8456014f,30.1558458f,33.7372705f,37.6033315f,41.7674472f,46.2430008f,51.0433423f,56.1827902f,61.6756332f,67.5361320f,73.7785204f,80.4170063f,87.4667726f,94.9429787f,102.8607615f}, // ID 68 Synthetic Striped Bass, exactly Striped Bass ID 11 curve
-        new float[] {0.0012638f,0.0104739f,0.0360643f,0.0867113f,0.1713634f,0.2993969f,0.4803911f,0.7241117f,1.0403645f,1.4388422f,1.9291215f,2.5207841f,3.2224173f,4.0426136f,4.9909739f,6.0771070f,7.3114208f,8.7049088f,10.2677553f,12.0100439f,13.9427033f,16.0766441f,18.4227125f,20.9915967f,23.7950314f,26.8456014f,30.1558458f,33.7372705f,37.6033315f,41.7674472f,46.2430008f,51.0433423f,56.1827902f,61.6756332f,67.5361320f,73.7785204f,80.4170063f,87.4667726f,94.9429787f,102.8607615f} // ID 69 Neon Circuit Striped Bass, exactly Striped Bass ID 11 curve
+        new float[] {0.0012638f,0.0104739f,0.0360643f,0.0867113f,0.1713634f,0.2993969f,0.4803911f,0.7241117f,1.0403645f,1.4388422f,1.9291215f,2.5207841f,3.2224173f,4.0426136f,4.9909739f,6.0771070f,7.3114208f,8.7049088f,10.2677553f,12.0100439f,13.9427033f,16.0766441f,18.4227125f,20.9915967f,23.7950314f,26.8456014f,30.1558458f,33.7372705f,37.6033315f,41.7674472f,46.2430008f,51.0433423f,56.1827902f,61.6756332f,67.5361320f,73.7785204f,80.4170063f,87.4667726f,94.9429787f,102.8607615f}, // ID 69 Neon Circuit Striped Bass
+        GameplayCurve(10f,14) // ID 70 Prismatic Roughtail, original Roughtail's specialized curve
     };
 
     // Edwards et al. (2011), Rodrigues lagoon measurements, n=17 (14-27 cm TL).
@@ -273,7 +274,7 @@ public static class FishSizeTable
     public static float WeightForLength(int species,float metres)
     {
         if(species==FishCatalog.AbyssalLeviathanId)return 400f+40f*(float)Math.Max(0,Math.Min(1,(metres-3.2f)/.2f));
-        if(species==FishCatalog.RoughtailStingrayId)
+        if(species==FishCatalog.RoughtailStingrayId || species==FishCatalog.PrismaticRoughtailStingrayId)
         {
             float cutoffLength=LengthMetres(FishCatalog.LeopardStingrayId,RoughtailCutoffKg);
             if(metres>=cutoffLength)
@@ -295,7 +296,7 @@ public static class FishSizeTable
     public static float LengthMetres(int species,float kg)
     {
         if(species==FishCatalog.AbyssalLeviathanId)return 3.2f+.2f*(float)Math.Max(0,Math.Min(1,(kg-400f)/40f));
-        if(species==FishCatalog.RoughtailStingrayId)
+        if(species==FishCatalog.RoughtailStingrayId || species==FishCatalog.PrismaticRoughtailStingrayId)
         {
             if(float.IsNaN(kg)||kg<=0f)return .05f;
             if(kg<=RoughtailCutoffKg)

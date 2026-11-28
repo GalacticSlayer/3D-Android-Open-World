@@ -313,7 +313,8 @@ export const tournamentIslands = [
       {"id": 66, "name": "Synthetic Panther Grouper", "maxKg": 15},
       {"id": 67, "name": "Synthetic Great Barracuda", "maxKg": 72},
       {"id": 68, "name": "Synthetic Striped Bass", "maxKg": 84.375},
-      {"id": 69, "name": "Neon Circuit Striped Bass", "maxKg": 84.375}
+      {"id": 69, "name": "Neon Circuit Striped Bass", "maxKg": 84.375},
+      {"id": 70, "name": "Prismatic Roughtail Stingray", "maxKg": 540}
     ]
   }
 ];
