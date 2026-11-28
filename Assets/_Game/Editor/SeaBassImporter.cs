@@ -10,14 +10,19 @@ public static class SeaBassImporter
     private const string Folder="Assets/_Game/Reef/Source";
     public const string PrefabPath="Assets/Resources/Fishing/SeaBass.prefab";
     public static void Install() => InstallModel("SeaBass",PrefabPath);
-    public static void InstallModel(string assetName,string prefabPath,string sourceFolder=null,string texturePath=null,bool preserveWorldUp=false,bool importHeldStruggle=false,bool useIndexedSwimAndStruggle=false,string swimTakeContains=null,bool discardEmptyRenderers=false,bool allowRightSuffixedRig=false)
+    public static void InstallModel(string assetName,string prefabPath,string sourceFolder=null,string texturePath=null,bool preserveWorldUp=false,bool importHeldStruggle=false,bool useIndexedSwimAndStruggle=false,string swimTakeContains=null,bool discardEmptyRenderers=false,bool allowRightSuffixedRig=false,string modelFileExtension=".fbx")
     {
         string folder=sourceFolder??Folder;
-        string fbx=folder+"/"+assetName+".fbx", png=texturePath??(folder+"/"+assetName+"Texture.png");
+        // Blender .blend is a supported Unity model source when Blender is
+        // installed on the Editor machine. All old fish continue using FBX.
+        if(modelFileExtension!=".fbx" && modelFileExtension!=".blend")
+            throw new ArgumentException("Unsupported fish model extension "+modelFileExtension);
+        string fbx=folder+"/"+assetName+modelFileExtension,
+            png=texturePath??(folder+"/"+assetName+"Texture.png");
         if(!File.Exists(png))png=folder+"/"+assetName+"Texture.jpg";
         AssetDatabase.ImportAsset(fbx,ImportAssetOptions.ForceSynchronousImport);
         var importer=AssetImporter.GetAtPath(fbx) as ModelImporter;
-        if(importer==null)throw new InvalidOperationException("Fish FBX was not imported.");
+        if(importer==null)throw new InvalidOperationException("Fish model was not imported: "+fbx+". Blender must be installed to import .blend files.");
         importer.importAnimation=true;importer.animationType=ModelImporterAnimationType.Generic;
         importer.importCameras=false;importer.importLights=false;
         importer.materialImportMode=ModelImporterMaterialImportMode.None;
@@ -26,7 +31,12 @@ public static class SeaBassImporter
         var take=swimTakeContains!=null ? takes.FirstOrDefault(c=>c.takeName.IndexOf(swimTakeContains,StringComparison.OrdinalIgnoreCase)>=0) : importHeldStruggle
             ? (useIndexedSwimAndStruggle ? takes.FirstOrDefault() : takes.FirstOrDefault(c=>c.takeName.IndexOf("Swim",StringComparison.OrdinalIgnoreCase)>=0))
             : takes.OrderByDescending(c=>c.lastFrame-c.firstFrame).FirstOrDefault();
-        if(take==null)throw new InvalidOperationException("Fish authored swim take is missing.");
+        // Unity may expose an imported Blender action as its default take,
+        // rather than by the Blender action name. Limit the fallback to
+        // Blender files so FBX animation selection remains unchanged.
+        if(take==null && modelFileExtension==".blend")
+            take=takes.OrderByDescending(c=>c.lastFrame-c.firstFrame).FirstOrDefault();
+        if(take==null)throw new InvalidOperationException("Fish authored swim take is missing for "+fbx);
         take.name="Swim";take.loopTime=true;take.loopPose=true;
         if(importHeldStruggle)
         {
