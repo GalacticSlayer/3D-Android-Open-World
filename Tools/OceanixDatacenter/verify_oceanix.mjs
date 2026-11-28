@@ -6,10 +6,10 @@ const csv=n=>readFileSync('Assets/Resources/FishingTuning/'+n+'.csv','utf8')
 const [, ...stats]=csv('FishStats'),[,...weights]=csv('BiomeFishWeights'),
       [header,...odds]=csv('BiomeBaitSpeciesChance'),[,...biomeStats]=csv('BiomeFishStats');
 const fish=new Map(stats.map(x=>[+x[0],x]));
-assert.equal(stats.length,69-1); // Active species IDs through 69, excluding retired 4.
+assert.equal(stats.length,70-1); // Active species IDs through 70, excluding retired 4.
 assert.equal(weights.length,7*stats.length);
 assert.equal(odds.length,63);
-for(const [id,base] of [[55,35],[56,32],[57,23],[58,36],[59,36],[60,21],[61,15],[62,19],[63,60],[64,56],[65,58],[66,55],[67,57],[68,11],[69,11]]){
+for(const [id,base] of [[55,35],[56,32],[57,23],[58,36],[59,36],[60,21],[61,15],[62,19],[63,60],[64,56],[65,58],[66,55],[67,57],[68,11],[69,11],[70,28]]){
  const a=fish.get(id),b=fish.get(base);assert(a&&b);
  assert.deepEqual(a.slice(2,4),b.slice(2,4));
  assert.equal(a[8],b[8]);
@@ -19,7 +19,8 @@ for(const [id,base] of [[55,35],[56,32],[57,23],[58,36],[59,36],[60,21],[61,15],
  else assert.deepEqual(a.slice(4),b.slice(4));
  for(const biome of ['suncrest-reef','brinebreak-isle','deep-ocean','bluewater-cay','snapper-island','windgrove-shoal','oceanix-datacenter']){
   const w=weights.find(x=>x[0]===biome&&+x[1]===id);assert(w);
-  if(biome==='oceanix-datacenter')assert.deepEqual(w.slice(3),a.slice(2,4));
+  if(biome==='oceanix-datacenter')
+    assert.deepEqual(w.slice(3),id===70?['3','130']:a.slice(2,4));
   else assert.deepEqual(w.slice(3),['0','0']);
  }
 }
@@ -28,7 +29,7 @@ for(const row of odds){
  assert.equal(row.slice(2).reduce((s,n)=>s+(+n),0),100);
  const chance=id=>+row[header.findIndex(h=>h.startsWith(id+'_'))];
  if(row[0]!=='oceanix-datacenter'){
-  for(const id of [55,56,57,58,59,60,61,62,63,64,65,66,67,68,69])assert.equal(chance(id),0);
+  for(const id of [55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70])assert.equal(chance(id),0);
  }else{
   assert.equal(chance(59),0); // Variant is selected after its family bite.
   if(row[1]==='worms'||row[1]==='worms-legacy')assert.equal(chance(58),100);
@@ -40,15 +41,19 @@ for(const row of odds){
   if(row[1]==='lure:0'){
    assert.equal(chance(66),50);
    assert.equal(chance(68),50);
+  } else if(row[1]==='lure:4'){
+   assert.equal(chance(66),50);
+   assert.equal(chance(70),50);
   } else if(row[1].startsWith('lure:'))assert.equal(chance(66),100);
   if(row[1]!=='lure:0'){
    assert.equal(chance(68),0);
    assert.equal(chance(69),0);
   }
+  if(row[1]!=='lure:4')assert.equal(chance(70),0);
   if(row[1]!=='squid')for(const id of [60,61,62])assert.equal(chance(id),0);
  }
 }
-for(const id of [55,56,57,58,59,60,61,62,63,64,65,66,67,68,69])assert(biomeStats.some(x=>x[0]==='oceanix-datacenter'&&+x[1]===id));
+for(const id of [55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70])assert(biomeStats.some(x=>x[0]==='oceanix-datacenter'&&+x[1]===id));
 assert.equal(tournamentSpeciesId(59),65);
 assert(tournamentIslands.find(x=>x.id===6).fish.some(x=>x.id===59));
 console.log('Oceanix species and variant tuning: PASS');
@@ -145,11 +150,15 @@ for(const row of odds){
   if(row[1]==='lure:0'){
    assert.equal(chance(66),50);
    assert.equal(chance(68),50);
+  } else if(row[1]==='lure:4'){
+   assert.equal(chance(66),50);
+   assert.equal(chance(70),50);
   } else if(row[1].startsWith('lure:'))assert.equal(chance(66),100);
   if(row[1]!=='lure:0'){
    assert.equal(chance(68),0);
    assert.equal(chance(69),0);
   }
+  if(row[1]!=='lure:4')assert.equal(chance(70),0);
  }
  for(const id of [55,56,57,60])assert.equal(chance(id),0);
 }
@@ -184,3 +193,33 @@ assert(stripedImporter.includes('Neon Circuit Stripped Bass Texture.png'));
 assert(stripedImporter.includes('Import Oceanix Striped Bass From Downloads'));
 assert(fishImporter.includes('modelFileExtension=".fbx"'));
 console.log('Heavy Jig Striped Bass family, Neon variant, source art import: PASS');
+
+// Prismatic is a Popper-only Oceanix colorway of the existing Roughtail.
+// It uses a separate catch ID but exactly the original body, rig and held
+// animation controller rather than importing the renamed-bone FBX.
+const prismatic=readFileSync('Assets/_Game/Editor/PrismaticRoughtailStingrayInstaller.cs','utf8');
+const sizeModel=readFileSync('Assets/_Game/Scripts/Fishing/FishSizeTable.cs','utf8');
+const tuning=readFileSync('Assets/_Game/Scripts/Fishing/FishingTuning.cs','utf8');
+const prismaticVisual=readFileSync('Assets/_Game/Scripts/Fishing/FishVisualFactory.cs','utf8');
+const prismaticIndex=readFileSync('Assets/_Game/Scripts/ShopWorld/FishIndexCatalog.cs','utf8');
+assert.deepEqual(fish.get(70).slice(2),fish.get(28).slice(2));
+assert(prismaticVisual.includes('Fishing/PrismaticRoughtailStingray'));
+assert(prismaticIndex.includes('FishCatalog.PrismaticRoughtailStingrayId'));
+const prismaticCatch=odds.find(x=>x[0]==='oceanix-datacenter'&&x[1]==='lure:4');
+const chanceFor=id=>+prismaticCatch[header.findIndex(x=>x.startsWith(id+'_'))];
+assert.equal(chanceFor(70),50);
+assert.equal(chanceFor(66),50);
+assert(odds.every(row=>+row[header.findIndex(x=>x.startsWith('70_'))] ===
+ (row[0]==='oceanix-datacenter'&&row[1]==='lure:4'?50:0)));
+assert.equal(tournamentSpeciesId(70),70);
+assert(tournamentIslands.find(x=>x.id===6).fish.some(x=>x.id===70));
+assert(sizeModel.includes('species==FishCatalog.PrismaticRoughtailStingrayId'));
+assert(tuning.includes('species==FishCatalog.PrismaticRoughtailStingrayId'));
+assert(prismatic.includes('RoughtailStingrayInstaller.EnsureInstalled()'));
+assert(prismatic.includes('PrefabUtility.InstantiatePrefab(basePrefab)'));
+assert(prismatic.includes('CaughtFishFlop.HeldStruggleStateName'));
+assert(prismatic.includes('c.name=="Swim"'));
+assert(prismatic.includes('Prismatic Roughtail Stingray Texture.png'));
+assert(prismatic.includes('Prismatic Roughtail Stingray.fbx'));
+assert(prismatic.includes('Prismatic Roughtail Stingray.blend'));
+console.log('Prismatic Roughtail exact Roughtail playback and Oceanix-only Popper catch: PASS');
