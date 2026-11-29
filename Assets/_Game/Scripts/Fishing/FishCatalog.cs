@@ -146,8 +146,10 @@ public static class FishCatalog
             ?BlueMahiMahiId:speciesId;
     }
     // Positive Unity yaw is clockwise viewed from above. Keep pitch/roll and mouth pinning unchanged.
-    public static float HeldYaw(int id)=>id==RoughtailStingrayId || id==LeopardStingrayId || id==WhiteSkateId ? 16f : IsFlatfish(id) ? -4f : 86f;
-    public static bool IsFlatfish(int id)=>id==WinterFlounderId || id==RoughtailStingrayId || id==LeopardStingrayId || id==WhiteSkateId;
+    // Prismatic uses the exact same Roughtail prefab rig, so it must share its
+    // 16-degree hold yaw in both the local and remote-player presentations.
+    public static float HeldYaw(int id)=>id==RoughtailStingrayId || id==PrismaticRoughtailStingrayId || id==LeopardStingrayId || id==WhiteSkateId ? 16f : IsFlatfish(id) ? -4f : 86f;
+    public static bool IsFlatfish(int id)=>id==WinterFlounderId || id==RoughtailStingrayId || id==PrismaticRoughtailStingrayId || id==LeopardStingrayId || id==WhiteSkateId;
 
     // These embedded definitions are deliberately retained as a safe legacy fallback.
     // Editable min/max weight, health, value and catch odds live in Resources/FishingTuning.

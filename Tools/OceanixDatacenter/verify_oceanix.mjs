@@ -223,3 +223,20 @@ assert(prismatic.includes('Prismatic Roughtail Stingray Texture.png'));
 assert(prismatic.includes('Prismatic Roughtail Stingray.fbx'));
 assert(prismatic.includes('Prismatic Roughtail Stingray.blend'));
 console.log('Prismatic Roughtail exact Roughtail playback and Oceanix-only Popper catch: PASS');
+
+// The Prismatic fish is a recolor of Roughtail with the identical rig.
+// Local and remote holding both call HeldYaw; never default Prismatic to 86°.
+const heldCatalog=readFileSync('Assets/_Game/Scripts/Fishing/FishCatalog.cs','utf8');
+const heldRule=heldCatalog.match(/public static float HeldYaw\(int id\)=>([^;]+);/);
+const flatRule=heldCatalog.match(/public static bool IsFlatfish\(int id\)=>([^;]+);/);
+assert(heldRule&&flatRule);
+assert(heldRule[1].includes('id==RoughtailStingrayId || id==PrismaticRoughtailStingrayId'));
+assert(heldRule[1].includes('? 16f :'));
+assert(flatRule[1].includes('id==PrismaticRoughtailStingrayId'));
+const heldSystem=readFileSync('Assets/_Game/Scripts/Fishing/FishingSystem.cs','utf8');
+const heldRemote=readFileSync('Assets/_Game/Scripts/Multiplayer/FishingRemotePlayer.cs','utf8');
+assert(heldSystem.includes('FishCatalog.HeldYaw(heldRecord.speciesId)'));
+assert(heldRemote.includes('FishCatalog.HeldYaw(heldSpecies)'));
+assert(heldSystem.includes('heldFishMouthMarker.position;'));
+assert(heldRemote.includes('heldFish.transform.position += mouth - heldMouth.position;'));
+console.log('Prismatic Roughtail hold rotation matches Roughtail: PASS');
